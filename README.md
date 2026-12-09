@@ -24,27 +24,37 @@ Step 11: Perform speech recognition with exceptional handling:<Br>
 
 ```python
 import speech_recognition as sr
+
+
 def record_audio():
-    r=sr.Recognizer()
+    r = sr.Recognizer()
     r.energy_threshold = 6000
-    voicedata=''
+    voicedata = ''
     try:
         with sr.Microphone() as source:
-            audio=r.listen(source)
-            voicedata=r.recognize_google(audio,language='en-US')            
+            print("Listening...")
+            audio = r.listen(source)
+            voicedata = r.recognize_google(audio, language='en-US')
     except sr.UnknownValueError:
         print("Unable to Recognize Audio")
     except sr.RequestError:
         print("Unable to find the Resource")
     return voicedata
+
+
+close = ['stop', 'close', 'exit']
+
 while True:
-	print(record_audio())
-	close=['stop','close','exit']
-	if record_audio() in close:
-		break
+    text = record_audio()
+    if text:
+        print(text)
+    if text.lower() in close:
+        break
 ```
 
 <H3> Output:</H3>
-Show the results here
+<img width="1809" height="217" alt="image" src="https://github.com/user-attachments/assets/341217b9-e643-42bb-a4dd-daba0c570d5c" />
+
 
 <H3> Result:</H3>
+Thus, we have implemented the Python program that will transcribe the audio file in the file variable and print the transcribed text.
